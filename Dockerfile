@@ -8,7 +8,7 @@ ENV BUILDCACHE_COMPRESS="true"
 ENV BUILDCACHE_DIRECT_MODE="true"
 ENV BUILDCACHE_ACCURACY="SLOPPY"
 ENV BUILDCACHE_LUA_PATH="/opt/buildcache/share/lua-examples"
-ENV PATH="/opt:/opt/node-v24.11.0-linux-x64/bin:/opt/cmake-3.30.3-linux-x86_64/bin:/opt/buildcache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ENV PATH="/opt:/opt/node-v24.11.0-linux-x64/bin:/opt/cmake-4.4.6-linux-x86_64/bin:/opt/buildcache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # BASE SETUP
@@ -21,7 +21,7 @@ RUN apt-get update && \
         netbase \
         git wget gnupg2 \
         valgrind \
-        ninja-build qemu-user-static \
+        make ninja-build qemu-user-static \
         g++-13 gcc-13
 
 # INSTALL CLANG
@@ -51,9 +51,9 @@ RUN wget https://nodejs.org/dist/v24.11.0/node-v24.11.0-linux-x64.tar.xz && \
     rm -rf node-v24.11.0-linux-x64.tar.xz
 
 # INSTALL CMAKE
-RUN wget https://github.com/Kitware/CMake/releases/download/v3.30.3/cmake-3.30.3-linux-x86_64.tar.gz &&\
-    tar xf cmake-3.30.3-linux-x86_64.tar.gz -C /opt && \
-    rm -rf cmake-3.30.3-linux-x86_64.tar.gz
+RUN wget https://github.com/Kitware/CMake/releases/download/v4.4.6/cmake-4.4.6-linux-x86_64.tar.gz &&\
+    tar xf cmake-4.4.6-linux-x86_64.tar.gz -C /opt && \
+    rm -rf cmake-4.4.6-linux-x86_64.tar.gz
 
 # INSTALL PKG
 RUN wget https://github.com/motis-project/pkg/releases/download/v0.24/pkg-linux-amd64 -O /opt/pkg && \
